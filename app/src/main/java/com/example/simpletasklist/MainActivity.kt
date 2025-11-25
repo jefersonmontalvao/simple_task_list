@@ -8,18 +8,17 @@ import com.example.simpletasklist.data.Repository
 import com.example.simpletasklist.ui.navigation.AppNavigation
 import com.example.simpletasklist.ui.theme.SimpleTaskListTheme
 import com.example.simpletasklist.ui.viewmodels.TaskListViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        val repository = Repository(this)
-        val viewModel = TaskListViewModel(repository)
-
         setContent {
             SimpleTaskListTheme {
-                AppNavigation(viewModel)
+                AppNavigation()
             }
 
         }

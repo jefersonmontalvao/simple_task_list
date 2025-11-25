@@ -4,14 +4,19 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.simpletasklist.data.Repository
 import com.example.simpletasklist.objects.TaskList
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class TaskListViewModel(private val repository: Repository): ViewModel() {
+@HiltViewModel
+class TaskListViewModel @Inject constructor(
+    private val repository: Repository
+): ViewModel() {
     private val _taskListPreferencesKey = repository.getKey("todo_list")
 
     private val _taskListMutableStateFlow: MutableStateFlow<TaskList> =

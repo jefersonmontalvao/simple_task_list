@@ -21,4 +21,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "Simple Task List"
 include(":app")
-include(":testkotlin")

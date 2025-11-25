@@ -1,6 +1,7 @@
 package com.example.simpletasklist.ui.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -9,7 +10,7 @@ import com.example.simpletasklist.ui.screens.TaskDetailScreen
 import com.example.simpletasklist.ui.viewmodels.TaskListViewModel
 
 @Composable
-fun AppNavigation(viewModel: TaskListViewModel) {
+fun AppNavigation() {
     val navController = rememberNavController()
 
     NavHost(
@@ -17,6 +18,8 @@ fun AppNavigation(viewModel: TaskListViewModel) {
         startDestination = Screen.TaskList.route
     ) {
         composable(route = Screen.TaskList.route) {
+        val viewModel: TaskListViewModel = hiltViewModel()
+
             InitTaskScreen(
                 viewModel = viewModel,
                 navToDetail = { taskId ->
